@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TermsManager.EditTerm"
+             Title="Term Detail">
+    <VerticalStackLayout>
+        <Entry
+            x:Name="TermTitle"
+            Placeholder="Enter term title"
+            Margin="20,10" />
+        <Label Text="Start Date:" Margin="20,10" />
+        <DatePicker x:Name="StartDatePicker" Margin="20,10" />
+        <Label Text="End Date:" Margin="20,10" />
+        <DatePicker x:Name="EndDatePicker" Margin="20,10" />
+        <Grid Margin="20,10" ColumnDefinitions="*,*,*">
+            <Button
+                Text="Save"
+                Grid.Column="0"
+                HorizontalOptions="Start"
+                Clicked="OnSaveClicked"/>
+            <Button
+                Text="Delete"
+                Grid.Column="1"
+                HorizontalOptions="Center"
+                Clicked="OnDeleteTermClicked"/>
+            <Button
+                Text="Cancel"
+                Clicked="OnCancelClicked"
+                Grid.Column="2"
+                HorizontalOptions="End" />
+        </Grid>
+        
+        <Grid Margin="20,10" ColumnDefinitions="*,Auto">
+            <Label 
+                Text="Courses:"
+                FontAttributes="Bold"
+                FontSize="Large"
+                VerticalOptions="Center"
+                Grid.Column="0" />
+            <Button 
+                ImageSource="add.png"
+                Margin="10,0"
+                Clicked="OnAddCourseClicked"
+                Grid.Column="1" />
+        </Grid>
+
+
+        <CollectionView x:Name="CourseCollectionView">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="10" Margin="10" BackgroundColor="White">
+                        <Grid ColumnDefinitions="*,Auto,Auto">
+                            <Label Grid.Column="0"
+                                   Text="{Binding Title}"
+                                   FontSize="Large"
+                                   TextColor="Black"
+                                   VerticalOptions="Center"/>
+                            <Button Grid.Column="1"
+                                    TextColor="Black"
+                                    FontSize="Medium"
+                                    ImageSource="edit.png"
+                                    Margin="10,0"
+                                    CommandParameter="{Binding Id}"
+                                    Clicked="OnEditClicked"/>
+                            <Button Grid.Column="2"
+                                    ImageSource="delete.png"
+                                    CommandParameter="{Binding Id}"
+                                    Margin="10,0"
+                                    Clicked="OnDeleteClicked"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

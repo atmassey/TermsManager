@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TermsManager.NewCourse"
+             Title="New Course">
+    <VerticalStackLayout Margin="10">
+        <Entry
+            x:Name="CourseTitle"
+            Placeholder="Enter course title"
+            Margin="20,10" />
+        <Entry 
+            x:Name="CourseNotes"
+            Placeholder="Enter course notes"
+            Margin="20,10"/>
+        <Entry 
+             x:Name="InstructorName"
+             Placeholder="Enter the instructor name"
+             Margin="20,10"/>
+        <Entry
+             x:Name="InstructorPhone"
+             Placeholder="Enter instructor phone number"
+             Margin="20,10"/>
+        <Entry 
+            x:Name="InstructorEmail"
+            Placeholder="Enter instructor email"
+            Margin="20,10"/>
+        <Picker
+            x:Name="CourseStatusPicker"
+            Title="Select Course Status"
+            Margin="20,10">
+            <Picker.ItemsSource>
+                <x:Array Type="{x:Type x:String}">
+                    <x:String>Not Started</x:String>
+                    <x:String>In Progress</x:String>
+                    <x:String>Completed</x:String>
+                    <x:String>Dropped</x:String>
+                </x:Array>
+            </Picker.ItemsSource>
+        </Picker>
+        <Grid Margin="20,10" RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*">
+            <Label Text="Start Date:" Grid.Row="0" Grid.Column="0" VerticalOptions="Center"/>
+            <DatePicker x:Name="CourseStartDatePicker" Grid.Row="0" Grid.Column="1"/>
+            <Label Text="End Date:" Grid.Row="1" Grid.Column="0" VerticalOptions="Center"/>
+            <DatePicker x:Name="CourseEndDatePicker" Grid.Row="1" Grid.Column="1"/>
+        </Grid>
+        <HorizontalStackLayout Margin="20,10" Spacing="10">
+            <CheckBox x:Name="NotificationsCheckBox" />
+            <Label Text="Enable Notifications"
+           VerticalOptions="Center" />
+            <Image Source="notify.png"
+           HeightRequest="24"
+           WidthRequest="24"
+           VerticalOptions="Center" />
+        </HorizontalStackLayout>
+        <Grid Margin="20,10" ColumnDefinitions="*,Auto">
+            <Button
+                Text="Save"
+                Grid.Column="0"
+                HorizontalOptions="Start"
+                Clicked="OnSaveClicked"/>
+            <Button
+                Text="Cancel"
+                Clicked="OnCancelClicked"
+                Grid.Column="1"
+                HorizontalOptions="End" />
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>

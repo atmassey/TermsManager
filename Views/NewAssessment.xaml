@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TermsManager.NewAssessment"
+             Title="New Assessment">
+    <VerticalStackLayout Margin="10">
+        <Entry
+            x:Name="AssessmentTitle"
+            Placeholder="Enter Assessment title"
+            Margin="20,10" />
+        <Picker
+            x:Name="AssessmentTypePicker"
+            Title="Assessment Type"
+            Margin="20,10">
+            <Picker.ItemsSource>
+                <x:Array Type="{x:Type x:String}">
+                    <x:String>OBJECTIVE</x:String>
+                    <x:String>PERFORMANCE</x:String>
+                </x:Array>
+            </Picker.ItemsSource>
+        </Picker>
+        <Grid Margin="20,10" RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*">
+            <Label Text="Start Date:" Grid.Row="0" Grid.Column="0" VerticalOptions="Center"/>
+            <DatePicker x:Name="AssessmentStartDatePicker" Grid.Row="0" Grid.Column="1"/>
+            <Label Text="End Date:" Grid.Row="1" Grid.Column="0" VerticalOptions="Center"/>
+            <DatePicker x:Name="AssessmentEndDatePicker" Grid.Row="1" Grid.Column="1"/>
+        </Grid>
+        <HorizontalStackLayout Margin="20,10" Spacing="10">
+            <CheckBox x:Name="NotificationsCheckBox" />
+            <Label Text="Enable Notifications"
+           VerticalOptions="Center" />
+            <Image Source="notify.png"
+           HeightRequest="24"
+           WidthRequest="24"
+           VerticalOptions="Center" />
+        </HorizontalStackLayout>
+        <Grid Margin="20,10" ColumnDefinitions="*,Auto">
+            <Button
+                Text="Save"
+                Grid.Column="0"
+                HorizontalOptions="Start"
+                Clicked="OnSaveClicked"/>
+            <Button
+                Text="Cancel"
+                Clicked="OnCancelClicked"
+                Grid.Column="1"
+                HorizontalOptions="End" />
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>
